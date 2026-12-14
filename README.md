@@ -6,6 +6,26 @@ through the state's public JSON API. It stores the DOS ID, current entity name, 
 filing date, county, jurisdiction, and entity type in PostgreSQL. The source covers active
 entities at publication time. It is a snapshot and does not provide a full filing history.
 
+## Project structure
+
+```text
+business-registry-scraper/
+├── .gitignore
+├── README.md
+├── compose.yaml              # Local PostgreSQL service and volume
+├── requirements.txt         # Python dependencies
+├── scrapy.cfg               # Scrapy project configuration
+└── registry/
+    ├── __init__.py
+    ├── __main__.py          # Import command and exit status
+    ├── db.py                # Table creation and page writes
+    ├── proxies.py           # Optional proxy rotation
+    ├── settings.py          # Crawl limits, retries, and logging
+    └── spiders/
+        ├── __init__.py
+        └── new_york.py      # Fetching, pagination, and validation
+```
+
 ## Start on Windows
 
 Run these commands in the project folder with Python 3.11+ and PowerShell 7.4+.
