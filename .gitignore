@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.scrapy/
+.pytest_cache/
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.csv
+*.dump
+*.bak
